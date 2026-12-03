@@ -45,6 +45,18 @@ export const Loading: Story = {
   args: {
     children: "Guardando…",
     loading: true,
+    loadingVariant: "spinner",
+  },
+};
+
+/** loadingVariant="progress" -- label stays visible, an indeterminate bar
+ * sweeps the bottom edge instead of a centered spinner. Same MercadoPago/
+ * PersonalPay-style darkening either way. */
+export const LoadingProgress: Story = {
+  args: {
+    children: "Guardar",
+    loading: true,
+    loadingVariant: "progress",
   },
 };
 
@@ -105,6 +117,45 @@ export const AllVariantsLoading: Story = {
         Destructive outline
       </Button>
       <Button variant="link" loading>
+        Link
+      </Button>
+    </div>
+  ),
+};
+
+/** Same variants, loadingVariant="progress" -- checks the sweep bar reads
+ * (via currentColor) against every variant's own text color. */
+export const AllVariantsLoadingProgress: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-3">
+      <Button variant="default" loading loadingVariant="progress">
+        Default
+      </Button>
+      <Button variant="default-outline" loading loadingVariant="progress">
+        Default outline
+      </Button>
+      <Button variant="blue" loading loadingVariant="progress">
+        Blue
+      </Button>
+      <Button variant="blue-outline" loading loadingVariant="progress">
+        Blue outline
+      </Button>
+      <Button variant="secondary" loading loadingVariant="progress">
+        Secondary
+      </Button>
+      <Button variant="secondary-outline" loading loadingVariant="progress">
+        Secondary outline
+      </Button>
+      <Button variant="ghost" loading loadingVariant="progress">
+        Ghost
+      </Button>
+      <Button variant="destructive" loading loadingVariant="progress">
+        Destructive
+      </Button>
+      <Button variant="destructive-outline" loading loadingVariant="progress">
+        Destructive outline
+      </Button>
+      <Button variant="link" loading loadingVariant="progress">
         Link
       </Button>
     </div>

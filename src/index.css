@@ -31,6 +31,19 @@
       height: 0;
     }
   }
+
+  /* Button's loadingVariant="progress": an indeterminate sweep along the
+     bottom edge, not a determinate fill -- there's no real percent to
+     report for an API call, same reasoning as every spinner elsewhere in
+     the app. */
+  @keyframes progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
 }
 
 @custom-variant data-open {

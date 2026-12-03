@@ -1,0 +1,37 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { Combobox, type ComboboxOption } from "./combobox";
+
+const GROUP_OPTIONS: ComboboxOption[] = [
+  { label: "Grupo A", value: "1" },
+  { label: "Grupo B", value: "2" },
+  { label: "Grupo C", value: "3" },
+];
+
+function ControlledCombobox() {
+  const [value, setValue] = useState("");
+  return (
+    <Combobox
+      options={GROUP_OPTIONS}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Seleccionar grupo…"
+      searchPlaceholder="Buscar grupo…"
+      emptyMessage="No se encontraron grupos."
+    />
+  );
+}
+
+const meta = {
+  title: "Design System/Combobox",
+  component: Combobox,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Combobox>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  args: { options: GROUP_OPTIONS },
+  render: () => <ControlledCombobox />,
+};

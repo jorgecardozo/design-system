@@ -1,0 +1,84 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
+import { Button } from "./button";
+
+const meta = {
+  title: "Design System/Button",
+  component: Button,
+  tags: ["autodocs"],
+  args: { onClick: fn() },
+  argTypes: {
+    variant: {
+      control: "select",
+      options: [
+        "default",
+        "default-outline",
+        "blue",
+        "blue-outline",
+        "secondary",
+        "secondary-outline",
+        "ghost",
+        "destructive",
+        "destructive-outline",
+        "link",
+      ],
+    },
+    size: {
+      control: "select",
+      options: ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+    },
+  },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  args: {
+    children: "Guardar",
+    variant: "default",
+    size: "default",
+  },
+};
+
+export const Loading: Story = {
+  args: {
+    children: "Guardando…",
+    loading: true,
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    children: "Guardar",
+    disabled: true,
+  },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-3">
+      <Button variant="default">Default</Button>
+      <Button variant="default-outline">Default outline</Button>
+      <Button variant="blue">Blue</Button>
+      <Button variant="blue-outline">Blue outline</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="secondary-outline">Secondary outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button variant="destructive-outline">Destructive outline</Button>
+      <Button variant="link">Link</Button>
+    </div>
+  ),
+};
+
+export const AllSizes: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button size="xs">xs</Button>
+      <Button size="sm">sm</Button>
+      <Button size="default">default</Button>
+      <Button size="lg">lg</Button>
+    </div>
+  ),
+};

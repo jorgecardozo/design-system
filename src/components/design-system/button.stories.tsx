@@ -72,6 +72,45 @@ export const AllVariants: Story = {
   ),
 };
 
+/** Same variants, loading=true -- checks the spinner reads clearly against
+ * every background/text color (solid fills, outlines, ghost, link). */
+export const AllVariantsLoading: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-3">
+      <Button variant="default" loading>
+        Default
+      </Button>
+      <Button variant="default-outline" loading>
+        Default outline
+      </Button>
+      <Button variant="blue" loading>
+        Blue
+      </Button>
+      <Button variant="blue-outline" loading>
+        Blue outline
+      </Button>
+      <Button variant="secondary" loading>
+        Secondary
+      </Button>
+      <Button variant="secondary-outline" loading>
+        Secondary outline
+      </Button>
+      <Button variant="ghost" loading>
+        Ghost
+      </Button>
+      <Button variant="destructive" loading>
+        Destructive
+      </Button>
+      <Button variant="destructive-outline" loading>
+        Destructive outline
+      </Button>
+      <Button variant="link" loading>
+        Link
+      </Button>
+    </div>
+  ),
+};
+
 export const AllSizes: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">

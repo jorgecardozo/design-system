@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Loader2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -83,7 +84,10 @@ export const Default: Story = {
 };
 
 /** isPending=true -- the confirm button shows a spinner and both actions
- * disable, same as ConfirmDialog's own loading state. */
+ * disable, same as ConfirmDialog's own loading state. The label stays in
+ * flow (invisible) so it alone sizes the button, and the spinner overlays
+ * it absolutely -- same technique as Button's own `loading` prop -- so the
+ * button doesn't visibly widen the moment it's clicked. */
 export const Pending: Story = {
   render: () => (
     <AlertDialog defaultOpen>
@@ -97,9 +101,12 @@ export const Pending: Story = {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled>Cancelar</AlertDialogCancel>
-          <AlertDialogAction disabled>
-            <span className="mr-2 size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-            Confirmar
+          <AlertDialogAction disabled className="relative">
+            <Loader2
+              className="absolute inset-0 m-auto h-4 w-4 animate-spin"
+              aria-hidden="true"
+            />
+            <span className="opacity-0">Confirmar</span>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -36,6 +36,17 @@ export const InputWithError: Story = {
   ),
 };
 
+/** A form in flight -- fields pulse in place instead of popping in once
+ * the record is fetched, so the layout doesn't jump. */
+export const InputSkeleton: Story = {
+  args: { label: "Razón Social", name: "razonSocial" },
+  render: () => (
+    <div className="w-72">
+      <FormInput label="Razón Social" name="razonSocial" skeleton />
+    </div>
+  ),
+};
+
 /** FormField: the plain label-above wrapper for Select/Combobox children. */
 export const WithSelect: Story = {
   args: { label: "Tipo", name: "tipo" },

@@ -105,3 +105,17 @@ export const SidebarMarks: Story = {
     </div>
   ),
 };
+
+/** DetailHeaderIdentity's same layout while officer/pos data hasn't
+ * loaded yet -- the avatar holds its size/shape, just pulsing. */
+export const Skeleton: Story = {
+  render: () => (
+    <div className="flex items-center gap-4 rounded-xl border bg-card p-4">
+      <Avatar size="lg" skeleton />
+      <div className="space-y-2">
+        <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+        <div className="h-5 w-48 animate-pulse rounded bg-muted" />
+      </div>
+    </div>
+  ),
+};

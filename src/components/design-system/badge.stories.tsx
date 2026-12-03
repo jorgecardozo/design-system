@@ -62,3 +62,13 @@ export const Estado: Story = {
     </div>
   ),
 };
+
+/** The same "Estado" cell while its row hasn't loaded yet. */
+export const Skeleton: Story = {
+  render: () => (
+    <div className="flex gap-2">
+      <Badge skeleton className="min-w-20" />
+      <Badge skeleton className="min-w-20" />
+    </div>
+  ),
+};

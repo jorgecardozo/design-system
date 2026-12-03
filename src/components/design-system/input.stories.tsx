@@ -32,3 +32,10 @@ export const Invalid: Story = {
     className: "w-64",
   },
 };
+
+export const Skeleton: Story = {
+  args: {
+    skeleton: true,
+    className: "w-64",
+  },
+};

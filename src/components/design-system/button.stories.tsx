@@ -134,6 +134,46 @@ export const AllVariants: Story = {
   ),
 };
 
+/** Same variants, disabled=true -- unlike loading, disabled keeps the
+ * label visible (just dims via disabled:opacity-50), so no LabeledButton
+ * caption is needed here either. */
+export const AllVariantsDisabled: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-3">
+      <Button variant="default" disabled>
+        Default
+      </Button>
+      <Button variant="default-outline" disabled>
+        Default outline
+      </Button>
+      <Button variant="blue" disabled>
+        Blue
+      </Button>
+      <Button variant="blue-outline" disabled>
+        Blue outline
+      </Button>
+      <Button variant="secondary" disabled>
+        Secondary
+      </Button>
+      <Button variant="secondary-outline" disabled>
+        Secondary outline
+      </Button>
+      <Button variant="ghost" disabled>
+        Ghost
+      </Button>
+      <Button variant="destructive" disabled>
+        Destructive
+      </Button>
+      <Button variant="destructive-outline" disabled>
+        Destructive outline
+      </Button>
+      <Button variant="link" disabled>
+        Link
+      </Button>
+    </div>
+  ),
+};
+
 // loadingVariant="spinner" hides the label (so it alone sizes the
 // button -- see Button's own doc comment on why), which is exactly
 // right for a real button but means a bare loading gallery like the

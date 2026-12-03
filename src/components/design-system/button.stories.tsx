@@ -79,8 +79,11 @@ function SimulatedSubmitDemo({
         // Both Loading/LoadingProgress above leave `loading` permanently
         // true just to hold the state still for a screenshot; click this
         // one to see what it actually looks like against a request that
-        // starts and finishes, not an infinite loader.
-        setTimeout(() => setLoading(false), 1800);
+        // starts and finishes, not an infinite loader. Long enough (a
+        // slow endpoint, not a snappy one) to actually watch the spinner
+        // spin and the fill sweep a few times before it resolves, rather
+        // than blink past in under two seconds.
+        setTimeout(() => setLoading(false), 5000);
       }}
     >
       Guardar
@@ -89,10 +92,11 @@ function SimulatedSubmitDemo({
 }
 
 /** Click it: simulates a real request's own lifecycle (starts loading,
- * resolves back to normal ~1.8s later) instead of Loading/LoadingProgress
- * above, which hold `loading` permanently true just to screenshot the
- * state -- on their own those read as a stuck/infinite loader rather than
- * a button that's about to finish. */
+ * resolves back to normal ~5s later -- a slow endpoint on purpose, long
+ * enough to actually watch it) instead of Loading/LoadingProgress above,
+ * which hold `loading` permanently true just to screenshot the state --
+ * on their own those read as a stuck/infinite loader rather than a
+ * button that's about to finish. */
 export const SimulatedSubmit: Story = {
   args: { children: "Guardar" },
   render: () => (

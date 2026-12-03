@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { fn } from "storybook/test";
 import { Button } from "./button";
 
@@ -131,41 +131,55 @@ export const AllVariants: Story = {
   ),
 };
 
+// loadingVariant="spinner" hides the label (so it alone sizes the
+// button -- see Button's own doc comment on why), which is exactly
+// right for a real button but means a bare loading gallery like the
+// two below can't show which variant is which at a glance, and an
+// empty-looking outline box with no bold text in it can even read as
+// "grayish" next to its own AllVariants sibling that DOES have bold
+// text -- same white background either way, just emptier. A caption
+// underneath (outside the button, not the hidden label inside it)
+// fixes both at once.
+function LabeledButton({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      {children}
+      <span className="text-xs text-muted-foreground">{label}</span>
+    </div>
+  );
+}
+
 /** Same variants, loading=true -- checks the spinner reads clearly against
  * every background/text color (solid fills, outlines, ghost, link). */
 export const AllVariantsLoading: Story = {
   render: () => (
-    <div className="flex flex-wrap gap-3">
-      <Button variant="default" loading>
-        Default
-      </Button>
-      <Button variant="default-outline" loading>
-        Default outline
-      </Button>
-      <Button variant="blue" loading>
-        Blue
-      </Button>
-      <Button variant="blue-outline" loading>
-        Blue outline
-      </Button>
-      <Button variant="secondary" loading>
-        Secondary
-      </Button>
-      <Button variant="secondary-outline" loading>
-        Secondary outline
-      </Button>
-      <Button variant="ghost" loading>
-        Ghost
-      </Button>
-      <Button variant="destructive" loading>
-        Destructive
-      </Button>
-      <Button variant="destructive-outline" loading>
-        Destructive outline
-      </Button>
-      <Button variant="link" loading>
-        Link
-      </Button>
+    <div className="flex flex-wrap gap-4">
+      {(
+        [
+          "default",
+          "default-outline",
+          "blue",
+          "blue-outline",
+          "secondary",
+          "secondary-outline",
+          "ghost",
+          "destructive",
+          "destructive-outline",
+          "link",
+        ] as const
+      ).map((variant) => (
+        <LabeledButton key={variant} label={variant}>
+          <Button variant={variant} loading>
+            {variant}
+          </Button>
+        </LabeledButton>
+      ))}
     </div>
   ),
 };
@@ -174,37 +188,27 @@ export const AllVariantsLoading: Story = {
  * (via currentColor) against every variant's own text color. */
 export const AllVariantsLoadingProgress: Story = {
   render: () => (
-    <div className="flex flex-wrap gap-3">
-      <Button variant="default" loading loadingVariant="progress">
-        Default
-      </Button>
-      <Button variant="default-outline" loading loadingVariant="progress">
-        Default outline
-      </Button>
-      <Button variant="blue" loading loadingVariant="progress">
-        Blue
-      </Button>
-      <Button variant="blue-outline" loading loadingVariant="progress">
-        Blue outline
-      </Button>
-      <Button variant="secondary" loading loadingVariant="progress">
-        Secondary
-      </Button>
-      <Button variant="secondary-outline" loading loadingVariant="progress">
-        Secondary outline
-      </Button>
-      <Button variant="ghost" loading loadingVariant="progress">
-        Ghost
-      </Button>
-      <Button variant="destructive" loading loadingVariant="progress">
-        Destructive
-      </Button>
-      <Button variant="destructive-outline" loading loadingVariant="progress">
-        Destructive outline
-      </Button>
-      <Button variant="link" loading loadingVariant="progress">
-        Link
-      </Button>
+    <div className="flex flex-wrap gap-4">
+      {(
+        [
+          "default",
+          "default-outline",
+          "blue",
+          "blue-outline",
+          "secondary",
+          "secondary-outline",
+          "ghost",
+          "destructive",
+          "destructive-outline",
+          "link",
+        ] as const
+      ).map((variant) => (
+        <LabeledButton key={variant} label={variant}>
+          <Button variant={variant} loading loadingVariant="progress">
+            {variant}
+          </Button>
+        </LabeledButton>
+      ))}
     </div>
   ),
 };

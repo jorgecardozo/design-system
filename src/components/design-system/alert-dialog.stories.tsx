@@ -29,7 +29,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {
+/** ConfirmDialog's variant="destructive" -- inhabilitar, eliminar documento. */
+export const Destructive: Story = {
   render: () => (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -45,8 +46,60 @@ export const Playground: Story = {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+          <AlertDialogAction className="bg-destructive text-white hover:bg-destructive/90">
             Inhabilitar
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
+};
+
+/** ConfirmDialog's default (non-destructive) variant -- confirmar asignación
+ * de oficial/gerente/supervisor. AlertDialogAction keeps buttonVariants()'s
+ * own default here (Santander red, white text), no className override. */
+export const Default: Story = {
+  render: () => (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button>Asignar Oficial</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Confirmar Asignación de Oficial</AlertDialogTitle>
+          <AlertDialogDescription>
+            ¿Está seguro que desea asignar a "Juan Pérez" como oficial del
+            punto de venta "Automotores del Sur S.A." (código 10001) a partir
+            del 01/12/2026?
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction>Confirmar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
+};
+
+/** isPending=true -- the confirm button shows a spinner and both actions
+ * disable, same as ConfirmDialog's own loading state. */
+export const Pending: Story = {
+  render: () => (
+    <AlertDialog defaultOpen>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Confirmar Asignación de Oficial</AlertDialogTitle>
+          <AlertDialogDescription>
+            ¿Está seguro que desea asignar a "Juan Pérez" como oficial del
+            punto de venta "Automotores del Sur S.A." (código 10001)?
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled>Cancelar</AlertDialogCancel>
+          <AlertDialogAction disabled>
+            <span className="mr-2 size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            Confirmar
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

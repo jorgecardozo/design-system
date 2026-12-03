@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MoreHorizontal, Pencil, Trash2, UserRoundCog } from "lucide-react";
+import { Columns3, MoreHorizontal, Pencil, Trash2, UserRoundCog } from "lucide-react";
+import { useState } from "react";
 import { Button } from "./button";
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./dropdown-menu";
@@ -45,4 +48,51 @@ export const Playground: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
+};
+
+function ColumnsToggleDemo() {
+  const [visible, setVisible] = useState({
+    codigo: true,
+    razonSocial: true,
+    tipo: true,
+    estado: false,
+  });
+  const labels: Record<keyof typeof visible, string> = {
+    codigo: "Código",
+    razonSocial: "Razón Social",
+    tipo: "Tipo",
+    estado: "Estado",
+  };
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="secondary-outline" size="sm">
+          <Columns3 className="mr-1.5 size-3.5" />
+          Columnas
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Mostrar columnas</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {(Object.keys(visible) as (keyof typeof visible)[]).map((id) => (
+          <DropdownMenuCheckboxItem
+            key={id}
+            checked={visible[id]}
+            onCheckedChange={(checked) =>
+              setVisible((prev) => ({ ...prev, [id]: checked }))
+            }
+          >
+            {labels[id]}
+          </DropdownMenuCheckboxItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** ColumnsToggle's own "Columnas" menu -- a checklist of hideable columns,
+ * trailing check when shown, same component DataTable's header toolbar
+ * renders. */
+export const CheckboxItems: Story = {
+  render: () => <ColumnsToggleDemo />,
 };

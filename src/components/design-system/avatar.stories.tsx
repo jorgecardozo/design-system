@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { UserRoundCog } from "lucide-react";
 import { Avatar } from "./avatar";
+import { Typography } from "./typography";
 
 const meta = {
   title: "Design System/Avatar",
@@ -53,5 +54,54 @@ export const WithIcon: Story = {
     <Avatar size="sm">
       <UserRoundCog className="size-4" />
     </Avatar>
+  ),
+};
+
+/** officers/[id] and points-of-sale/[id]'s own detail header: the record's
+ * identity badge (initials, lg, default color) next to its title block. */
+export const DetailHeaderIdentity: Story = {
+  render: () => (
+    <div className="flex items-center gap-4 rounded-xl border bg-card p-4">
+      <Avatar size="lg">AS</Avatar>
+      <div>
+        <Typography variant="caption">Punto de venta</Typography>
+        <Typography variant="h2" className="mt-0.5">
+          Automotores del Sur S.A.
+        </Typography>
+      </div>
+    </div>
+  ),
+};
+
+/** Same detail header's "Oficial/Supervisor vigente" chip -- icon, sm,
+ * default color, paired with its two-line label. */
+export const VigenteChip: Story = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      <Avatar size="sm">
+        <UserRoundCog className="size-4" />
+      </Avatar>
+      <div>
+        <Typography variant="caption" className="block">
+          Oficial vigente
+        </Typography>
+        <Typography variant="body2">Juan Pérez</Typography>
+      </div>
+    </div>
+  ),
+};
+
+/** sidebar.tsx's two real uses: the brand mark (md, primary, square,
+ * shadow) and the signed-in user chip (sm, muted, circle). */
+export const SidebarMarks: Story = {
+  render: () => (
+    <div className="flex items-center gap-6 rounded-xl bg-sidebar p-4">
+      <Avatar size="md" color="primary" className="shadow-sm">
+        C
+      </Avatar>
+      <Avatar size="sm" shape="circle" color="muted">
+        JC
+      </Avatar>
+    </div>
   ),
 };

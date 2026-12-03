@@ -35,3 +35,30 @@ export const Playground: Story = {
   args: { options: GROUP_OPTIONS },
   render: () => <ControlledCombobox />,
 };
+
+export const WithValueSelected: Story = {
+  args: { options: GROUP_OPTIONS },
+  render: () => (
+    <Combobox options={GROUP_OPTIONS} value="2" placeholder="Seleccionar grupo…" />
+  ),
+};
+
+export const Disabled: Story = {
+  args: { options: GROUP_OPTIONS },
+  render: () => (
+    <Combobox options={GROUP_OPTIONS} disabled placeholder="Seleccionar grupo…" />
+  ),
+};
+
+/** emptyMessage shown once the search filters out every option. */
+export const NoResults: Story = {
+  args: { options: [] },
+  render: () => (
+    <Combobox
+      options={[]}
+      placeholder="Seleccionar grupo…"
+      searchPlaceholder="Buscar grupo…"
+      emptyMessage="No se encontraron grupos."
+    />
+  ),
+};

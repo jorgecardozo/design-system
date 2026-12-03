@@ -19,3 +19,11 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: () => <ControlledDatePicker />,
 };
+
+export const WithValueSelected: Story = {
+  render: () => <DatePicker value="2026-12-01" />,
+};
+
+export const Disabled: Story = {
+  render: () => <DatePicker disabled />,
+};

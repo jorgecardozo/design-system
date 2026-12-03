@@ -32,3 +32,30 @@ export const Playground: Story = {
     </Select>
   ),
 };
+
+export const WithValueSelected: Story = {
+  render: () => (
+    <Select defaultValue="TERMINAL">
+      <SelectTrigger className="w-56">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="TERMINAL">Terminal</SelectItem>
+        <SelectItem value="SUCURSAL">Sucursal</SelectItem>
+      </SelectContent>
+    </Select>
+  ),
+};
+
+export const Disabled: Story = {
+  render: () => (
+    <Select disabled>
+      <SelectTrigger className="w-56">
+        <SelectValue placeholder="Seleccionar tipo…" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="TERMINAL">Terminal</SelectItem>
+      </SelectContent>
+    </Select>
+  ),
+};

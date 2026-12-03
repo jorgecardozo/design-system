@@ -4,7 +4,7 @@ import { Button } from "./button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 const meta = {
-  title: "Design System/Tooltip",
+  title: "Components/Feedback/Tooltip",
   component: Tooltip,
   tags: ["autodocs"],
 } satisfies Meta<typeof Tooltip>;

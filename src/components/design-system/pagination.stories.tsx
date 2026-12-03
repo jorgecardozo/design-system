@@ -20,7 +20,7 @@ function ControlledPagination() {
 }
 
 const meta = {
-  title: "Design System/Pagination",
+  title: "Components/Data Display/Pagination",
   component: Pagination,
   tags: ["autodocs"],
   parameters: {

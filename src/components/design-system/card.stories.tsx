@@ -4,7 +4,7 @@ import { Card } from "./card";
 import { Typography } from "./typography";
 
 const meta = {
-  title: "Design System/Card",
+  title: "Components/Data Display/Card",
   component: Card,
   tags: ["autodocs"],
 } satisfies Meta<typeof Card>;

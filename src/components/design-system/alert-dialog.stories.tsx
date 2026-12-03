@@ -14,7 +14,7 @@ import {
 import { Button } from "./button";
 
 const meta = {
-  title: "Design System/AlertDialog",
+  title: "Components/Overlays/AlertDialog",
   component: AlertDialog,
   tags: ["autodocs"],
   parameters: {

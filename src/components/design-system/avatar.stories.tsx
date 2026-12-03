@@ -4,7 +4,7 @@ import { Avatar } from "./avatar";
 import { Typography } from "./typography";
 
 const meta = {
-  title: "Design System/Avatar",
+  title: "Components/Data Display/Avatar",
   component: Avatar,
   tags: ["autodocs"],
   argTypes: {

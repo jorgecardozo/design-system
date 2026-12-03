@@ -8,7 +8,7 @@ import {
 } from "./select";
 
 const meta = {
-  title: "Design System/Select",
+  title: "Components/Inputs/Select",
   component: Select,
   tags: ["autodocs"],
 } satisfies Meta<typeof Select>;

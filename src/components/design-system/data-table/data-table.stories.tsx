@@ -38,7 +38,7 @@ const columns: ColumnDef<PointOfSale>[] = [
 // with its own correctly-typed `columns`/`data` instead of going through
 // `args`.
 const meta: Meta<typeof DataTable> = {
-  title: "Design System/DataTable",
+  title: "Components/Data Display/DataTable",
   component: DataTable,
   tags: ["autodocs"],
   parameters: {

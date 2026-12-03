@@ -4,7 +4,7 @@ import { ScrollArea } from "./scroll-area";
 import { Typography } from "./typography";
 
 const meta = {
-  title: "Design System/ScrollArea",
+  title: "Components/Layout/ScrollArea",
   component: ScrollArea,
   tags: ["autodocs"],
   parameters: {

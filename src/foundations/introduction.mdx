@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Design System
+
+This Storybook documents the real components that power **Crudita** and
+**Lupita** — Santander Consumer's internal admin panels for managing
+officers, points of sale, and user access. It's not a generic component
+kit built from scratch: every component, token, and example here was
+copied from (and stays in sync with) the actual application source, so
+what you see rendered is exactly what ships in production.
+
+## How to use this
+
+- **Foundations** — the color palette and typography scale, read live
+  from the app's own CSS custom properties. Toggle the canvas background
+  (top toolbar) between light and dark to see each token's real value in
+  both themes.
+- **Components** — grouped the way you'd reach for them: `Inputs` (things
+  you type into or pick from), `Feedback` (status, loading, alerts),
+  `Overlays` (dialogs, menus, panels), `Data Display` (tables, cards,
+  avatars), `Layout` (scroll containers). Each component's `Playground`
+  story is fully interactive — change the Controls panel on the right to
+  try every prop combination.
+
+## Working conventions
+
+- **Nothing here is invented.** Every story that isn't a bare prop
+  playground is modeled on a real screen in the app (the "Columnas"
+  checklist, the officer detail header, a document-preview dialog) —
+  check a story's own doc comment for where it comes from.
+- **This repo is intentionally standalone**, not a monorepo package with
+  the main app. When a component changes here, the same file is copied
+  back into the app's own `src/components/design-system/` — there's no
+  automated sync, so a fix made in one place needs to be mirrored in the
+  other by hand.
+- **Skeletons are a prop, not a separate component.** Most components
+  that appear in a real loading state accept a `skeleton` boolean and
+  render their own pulsing placeholder at the same size/shape — see each
+  component's own `Skeleton` story.

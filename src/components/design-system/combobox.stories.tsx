@@ -23,7 +23,7 @@ function ControlledCombobox() {
 }
 
 const meta = {
-  title: "Design System/Combobox",
+  title: "Components/Inputs/Combobox",
   component: Combobox,
   tags: ["autodocs"],
 } satisfies Meta<typeof Combobox>;

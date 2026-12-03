@@ -13,7 +13,7 @@ import {
 } from "./dropdown-menu";
 
 const meta = {
-  title: "Design System/DropdownMenu",
+  title: "Components/Overlays/DropdownMenu",
   component: DropdownMenu,
   tags: ["autodocs"],
 } satisfies Meta<typeof DropdownMenu>;

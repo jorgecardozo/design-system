@@ -3,7 +3,7 @@ import { fn } from "storybook/test";
 import { Button } from "./button";
 
 const meta = {
-  title: "Design System/Button",
+  title: "Components/Inputs/Button",
   component: Button,
   tags: ["autodocs"],
   args: { onClick: fn() },

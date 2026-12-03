@@ -3,7 +3,7 @@ import { FormField, FormInput } from "./form-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
 
 const meta = {
-  title: "Design System/FormField",
+  title: "Components/Inputs/FormField",
   component: FormField,
   tags: ["autodocs"],
 } satisfies Meta<typeof FormField>;

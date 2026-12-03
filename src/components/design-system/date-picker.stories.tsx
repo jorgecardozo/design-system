@@ -8,7 +8,7 @@ function ControlledDatePicker() {
 }
 
 const meta = {
-  title: "Design System/DatePicker",
+  title: "Components/Inputs/DatePicker",
   component: DatePicker,
   tags: ["autodocs"],
 } satisfies Meta<typeof DatePicker>;

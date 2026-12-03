@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ButtonSkeleton } from "./button-skeleton";
 
 const meta = {
-  title: "Design System/ButtonSkeleton",
+  title: "Components/Inputs/ButtonSkeleton",
   component: ButtonSkeleton,
   tags: ["autodocs"],
   argTypes: {

@@ -10,7 +10,7 @@ import {
 } from "./table";
 
 const meta = {
-  title: "Design System/Table",
+  title: "Components/Data Display/Table",
   component: Table,
   tags: ["autodocs"],
 } satisfies Meta<typeof Table>;

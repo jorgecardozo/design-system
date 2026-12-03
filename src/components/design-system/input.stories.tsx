@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Input } from "./input";
 
 const meta = {
-  title: "Design System/Input",
+  title: "Components/Inputs/Input",
   component: Input,
   tags: ["autodocs"],
 } satisfies Meta<typeof Input>;

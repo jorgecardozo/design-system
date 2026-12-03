@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Alert } from "./alert";
 
 const meta = {
-  title: "Design System/Alert",
+  title: "Components/Feedback/Alert",
   component: Alert,
   tags: ["autodocs"],
   argTypes: {

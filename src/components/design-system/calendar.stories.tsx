@@ -23,7 +23,7 @@ function ControlledCalendar() {
 }
 
 const meta = {
-  title: "Design System/Calendar",
+  title: "Components/Inputs/Calendar",
   component: Calendar,
   tags: ["autodocs"],
 } satisfies Meta<typeof Calendar>;

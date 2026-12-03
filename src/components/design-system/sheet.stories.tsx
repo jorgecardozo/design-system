@@ -12,7 +12,7 @@ import {
 import { Typography } from "./typography";
 
 const meta = {
-  title: "Design System/Sheet",
+  title: "Components/Overlays/Sheet",
   component: Sheet,
   tags: ["autodocs"],
   parameters: {

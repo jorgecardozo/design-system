@@ -13,7 +13,7 @@ import {
 import { Skeleton } from "./skeleton";
 
 const meta = {
-  title: "Design System/Dialog",
+  title: "Components/Overlays/Dialog",
   component: Dialog,
   tags: ["autodocs"],
 } satisfies Meta<typeof Dialog>;

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Typography, type TypographyVariant } from "./typography";
 
 const meta = {
-  title: "Design System/Typography",
+  title: "Foundations/Typography",
   component: Typography,
   tags: ["autodocs"],
   argTypes: {

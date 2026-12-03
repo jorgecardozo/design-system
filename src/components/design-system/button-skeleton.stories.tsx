@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ButtonSkeleton } from "./button-skeleton";
 
 const meta = {
-  title: "Components/Inputs/ButtonSkeleton",
+  // Same category as Button (Components/Actions) -- this is just its
+  // loading placeholder, not a form input either.
+  title: "Components/Actions/ButtonSkeleton",
   component: ButtonSkeleton,
   tags: ["autodocs"],
   argTypes: {

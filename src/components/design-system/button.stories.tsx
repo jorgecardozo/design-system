@@ -4,7 +4,10 @@ import { fn } from "storybook/test";
 import { Button } from "./button";
 
 const meta = {
-  title: "Components/Inputs/Button",
+  // Actions, not Inputs: Inputs is "things you type into" (Checkbox,
+  // Select, DatePicker...) -- a Button triggers an action, it doesn't
+  // collect a value.
+  title: "Components/Actions/Button",
   component: Button,
   tags: ["autodocs"],
   args: { onClick: fn() },
@@ -185,7 +188,10 @@ export const AllVariantsLoading: Story = {
 };
 
 /** Same variants, loadingVariant="progress" -- checks the sweep bar reads
- * (via currentColor) against every variant's own text color. */
+ * (via currentColor) against every variant's own text color. No
+ * LabeledButton here (unlike AllVariantsLoading above): "progress" keeps
+ * the label visible inside the button itself, so a caption underneath
+ * would just repeat the same text a second time. */
 export const AllVariantsLoadingProgress: Story = {
   render: () => (
     <div className="flex flex-wrap gap-4">
@@ -203,11 +209,9 @@ export const AllVariantsLoadingProgress: Story = {
           "link",
         ] as const
       ).map((variant) => (
-        <LabeledButton key={variant} label={variant}>
-          <Button variant={variant} loading loadingVariant="progress">
-            {variant}
-          </Button>
-        </LabeledButton>
+        <Button key={variant} variant={variant} loading loadingVariant="progress">
+          {variant}
+        </Button>
       ))}
     </div>
   ),

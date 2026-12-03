@@ -26,6 +26,7 @@ export default defineMain({
         if (title.startsWith('Foundations/Colors')) return 10;
         if (title.startsWith('Foundations/Typography')) return 11;
         if (title.startsWith('Foundations/Radii')) return 12;
+        if (title.startsWith('Foundations/Icons')) return 13;
         if (title.startsWith('Components/Actions')) return 19;
         if (title.startsWith('Components/Inputs')) return 20;
         if (title.startsWith('Components/Feedback')) return 21;

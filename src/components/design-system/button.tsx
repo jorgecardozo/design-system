@@ -145,8 +145,10 @@ function Button({
     /** "spinner" (default): centered icon, label hidden but still in
      * flow so it alone sizes the button. "progress": label stays
      * visible, and PROGRESS_FILL's color for this variant grows left-to-
-     * right across the WHOLE button -- clipped to rounded-[inherit] so
-     * it respects the button's own corners -- instead of a spinner.
+     * right across the WHOLE button -- clipped by overflow-hidden on the
+     * button itself (see the className below) so the square-cornered
+     * fill rectangle respects the button's own rounded corners -- instead
+     * of a spinner.
      * Indeterminate (grows, then resets), not a determinate fill: there's
      * no real percent to report for an API call, same reasoning as every
      * spinner elsewhere in the app. MercadoPago/PersonalPay-style, for an
@@ -191,6 +193,18 @@ function Button({
         // clearly red tint over white read as a grayish wash once
         // brightness-90 also dimmed the still-unfilled white portion).
         loading && loadingVariant === "spinner" && "brightness-90",
+        // The fill below is a plain rectangle, square corners and all --
+        // relying on its own rounded-[inherit] to match the button's
+        // curve fought with the scaleX transform (the radius is computed
+        // against the pre-transform box and didn't visibly survive being
+        // squashed, leaving a hard-edged rectangle poking past the
+        // button's own rounded corners while growing). Clipping it here
+        // instead, on the button itself, needs no matching math on the
+        // fill at all. Safe only because `loading` always sets
+        // `disabled`, and a disabled button can't receive focus to begin
+        // with -- otherwise this would risk cutting off the focus-visible
+        // ring too.
+        loading && loadingVariant === "progress" && "overflow-hidden",
       )}
       {...props}
     >
@@ -211,7 +225,7 @@ function Button({
                 // collapsed). A plain `[transform-origin:left]` + the
                 // keyframes' own scaleX(0) starting frame is the same end
                 // state with nothing for the animation to conflict with.
-                "absolute inset-y-0 left-0 w-full [transform-origin:left] animate-[progress-fill_1.6s_ease-in-out_infinite] rounded-[inherit]",
+                "absolute inset-y-0 left-0 w-full [transform-origin:left] animate-[progress-fill_1.6s_ease-in-out_infinite]",
                 progressFill.fill,
               )}
             />

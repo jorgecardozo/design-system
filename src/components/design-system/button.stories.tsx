@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { fn } from "storybook/test";
 import { Button } from "./button";
 
@@ -58,6 +59,48 @@ export const LoadingProgress: Story = {
     loading: true,
     loadingVariant: "progress",
   },
+};
+
+function SimulatedSubmitDemo({
+  loadingVariant,
+}: {
+  loadingVariant: "spinner" | "progress";
+}) {
+  const [loading, setLoading] = useState(false);
+  return (
+    <Button
+      variant="default-outline"
+      loading={loading}
+      loadingVariant={loadingVariant}
+      onClick={() => {
+        setLoading(true);
+        // Stands in for a real request's own resolve -- in the app this
+        // is whatever `await someAction()` takes, not a fixed timeout.
+        // Both Loading/LoadingProgress above leave `loading` permanently
+        // true just to hold the state still for a screenshot; click this
+        // one to see what it actually looks like against a request that
+        // starts and finishes, not an infinite loader.
+        setTimeout(() => setLoading(false), 1800);
+      }}
+    >
+      Guardar
+    </Button>
+  );
+}
+
+/** Click it: simulates a real request's own lifecycle (starts loading,
+ * resolves back to normal ~1.8s later) instead of Loading/LoadingProgress
+ * above, which hold `loading` permanently true just to screenshot the
+ * state -- on their own those read as a stuck/infinite loader rather than
+ * a button that's about to finish. */
+export const SimulatedSubmit: Story = {
+  args: { children: "Guardar" },
+  render: () => (
+    <div className="flex items-center gap-4">
+      <SimulatedSubmitDemo loadingVariant="spinner" />
+      <SimulatedSubmitDemo loadingVariant="progress" />
+    </div>
+  ),
 };
 
 export const Disabled: Story = {

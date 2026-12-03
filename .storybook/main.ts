@@ -5,6 +5,11 @@ export default defineMain({
     "../src/**/*.mdx",
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
   ],
+  // Serves public/ at the root URL -- page-header.tsx's own flame
+  // watermark references /images/santander-flame-watermark.png as an
+  // absolute path (a CSS url(), not an import Vite's module graph would
+  // otherwise resolve), same as crudita-frontend's own public/ dir.
+  "staticDirs": ["../public"],
   "addons": [
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",

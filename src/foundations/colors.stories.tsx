@@ -88,6 +88,42 @@ const CHARTS: ColorToken[] = [
   { name: "Chart 5", var: "--chart-5" },
 ];
 
+// Only the tokens the app actually uses as a TEXT color (grep'd across
+// src/ for text-*) -- border/table-header/ring/etc. are background-or-line
+// tokens only, no real text-<token> call site to show here.
+const TEXT_COLORS: ColorToken[] = [
+  { name: "Primary", var: "--primary" },
+  { name: "Lupita blue", var: "--lupita-blue" },
+  { name: "Destructive", var: "--destructive" },
+  { name: "Success", var: "--success" },
+  { name: "Warning", var: "--warning" },
+  { name: "Info", var: "--info" },
+  { name: "Muted foreground", var: "--muted-foreground" },
+  { name: "Foreground", var: "--foreground" },
+];
+
+function TextSample({ name, var: cssVar }: ColorToken) {
+  return (
+    <div className="flex items-baseline gap-4 border-b py-3">
+      <Typography
+        variant="h3"
+        style={{ color: `var(${cssVar})` }}
+        className="w-16 shrink-0"
+      >
+        Aa
+      </Typography>
+      <div>
+        <Typography variant="body1" style={{ color: `var(${cssVar})` }}>
+          {name} -- Automotores del Sur S.A.
+        </Typography>
+        <Typography variant="caption" className="font-mono">
+          {cssVar}
+        </Typography>
+      </div>
+    </div>
+  );
+}
+
 const meta = {
   title: "Foundations/Colors",
   parameters: {
@@ -112,6 +148,22 @@ export const Palette: Story = {
       <Group title="Sidebar" tokens={SIDEBAR} />
       <Group title="Table" tokens={TABLE} />
       <Group title="Charts" tokens={CHARTS} />
+    </div>
+  ),
+};
+
+/** Same palette, but as actual text color -- the swatches above show each
+ * token as a solid block, which doesn't tell you how it reads as a label,
+ * link, or status text at normal weight/size against the page background. */
+export const TextColors: Story = {
+  render: () => (
+    <div>
+      <Typography variant="h3" className="mb-3">
+        Colores en texto
+      </Typography>
+      {TEXT_COLORS.map((token) => (
+        <TextSample key={token.var} {...token} />
+      ))}
     </div>
   ),
 };

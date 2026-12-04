@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
+import { useEffect, useRef } from "react";
 import { fn } from "storybook/test";
 import { Sidebar } from "./sidebar";
 import { ThemeProvider } from "./theme-provider";
@@ -70,4 +71,43 @@ export const Playground: Story = {
  * doesn't render, same as a session that failed to resolve server-side. */
 export const LoggedOut: Story = {
   render: (args) => <Sidebar user={null} onSignOut={args.onSignOut} />,
+};
+
+/** The rail expanded, pinned open to actually look at without holding
+ * the mouse over it. The expand is lg:group-hover/sidebar:* -- a real
+ * CSS :hover on the <aside> driving its OWN descendants -- and neither
+ * the pseudo-states addon's toolbar toggle (only forces :hover on
+ * elements using it directly, not a group-hover ancestor) nor a
+ * play()-driven userEvent.hover() (its dispatched events don't move
+ * Chromium's actual tracked pointer position, which is what :hover
+ * matching is computed from) can fake it. Instead this reuses the
+ * SAME expanded-look CSS path the component already has for its
+ * mobile drawer (group-data-[mobile-open=true]/sidebar:*) by setting
+ * that data attribute directly on the real <aside> after mount --
+ * the mobile-only backdrop/hamburger stay untouched since those are
+ * gated by Sidebar's own internal mobileOpen state, not this
+ * attribute. */
+export const Expanded: Story = {
+  render: (args) => {
+    const containerRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+      const aside = containerRef.current?.querySelector("aside");
+      if (!aside) return;
+      aside.setAttribute("data-mobile-open", "true");
+      // The rail's own width is lg:hover:w-72 -- real :hover directly on
+      // the <aside>, a second, separate mechanism from the
+      // group-data-[mobile-open] one driving every label's opacity. An
+      // inline style wins the specificity fight against the lg:w-20
+      // utility class forcing it back to 80px.
+      (aside as HTMLElement).style.width = "18rem";
+    });
+    return (
+      <div ref={containerRef}>
+        <Sidebar
+          user={{ name: args.userName, email: args.userEmail }}
+          onSignOut={args.onSignOut}
+        />
+      </div>
+    );
+  },
 };

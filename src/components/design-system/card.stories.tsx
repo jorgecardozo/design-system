@@ -12,15 +12,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// Card itself only takes className/children (plain div props, see its
+// own comment on why) -- the real knob worth exposing as a Control is
+// the text, not a prop that doesn't exist. args here becomes the actual
+// rendered children, unlike WithAction below (render ignores args
+// entirely, so its own Controls panel stays empty -- that one's a fixed
+// real-world recipe, not meant to be tweaked).
 export const Playground: Story = {
-  render: () => (
-    <Card className="max-w-sm">
-      <Typography variant="h3">Sesión requerida</Typography>
-      <Typography variant="subtitle2" className="mt-1">
-        Ingresá desde el portal de Login Unificado para acceder a Crudita.
-      </Typography>
-    </Card>
-  ),
+  args: {
+    className: "max-w-sm",
+    children: (
+      <>
+        <Typography variant="h3">Sesión requerida</Typography>
+        <Typography variant="subtitle2" className="mt-1">
+          Ingresá desde el portal de Login Unificado para acceder a Crudita.
+        </Typography>
+      </>
+    ),
+  },
 };
 
 export const WithAction: Story = {

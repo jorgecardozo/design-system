@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import { Combobox, type ComboboxOption } from "./combobox";
 
 const GROUP_OPTIONS: ComboboxOption[] = [
@@ -8,13 +8,24 @@ const GROUP_OPTIONS: ComboboxOption[] = [
   { label: "Grupo C", value: "3" },
 ];
 
-function ControlledCombobox() {
-  const [value, setValue] = useState("");
+// useArgs + updateArgs, not a local useState: a plain `const [value,
+// setValue] = useState("")` works as a DEMO but is deaf to the Controls
+// panel (editing `value` there did nothing, every field showed "-"),
+// since nothing read args back. Has to be the literal function assigned
+// to `render` below, not called from a separate React component --
+// useArgs is a Storybook hook, only wired up for that one direct call
+// (see DatePicker's own story for the same reasoning).
+function renderCombobox() {
+  const [{ value, disabled }, updateArgs] = useArgs<{
+    value?: string;
+    disabled?: boolean;
+  }>();
   return (
     <Combobox
       options={GROUP_OPTIONS}
       value={value}
-      onValueChange={setValue}
+      disabled={disabled}
+      onValueChange={(v) => updateArgs({ value: v })}
       placeholder="Seleccionar grupo…"
       searchPlaceholder="Buscar grupo…"
       emptyMessage="No se encontraron grupos."
@@ -26,28 +37,28 @@ const meta = {
   title: "Components/Inputs/Combobox",
   component: Combobox,
   tags: ["autodocs"],
+  args: { options: GROUP_OPTIONS, value: "" },
+  argTypes: {
+    value: { control: "select", options: ["", "1", "2", "3"] },
+    disabled: { control: "boolean" },
+  },
 } satisfies Meta<typeof Combobox>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  args: { options: GROUP_OPTIONS },
-  render: () => <ControlledCombobox />,
+  render: renderCombobox,
 };
 
 export const WithValueSelected: Story = {
-  args: { options: GROUP_OPTIONS },
-  render: () => (
-    <Combobox options={GROUP_OPTIONS} value="2" placeholder="Seleccionar grupo…" />
-  ),
+  args: { value: "2" },
+  render: renderCombobox,
 };
 
 export const Disabled: Story = {
-  args: { options: GROUP_OPTIONS },
-  render: () => (
-    <Combobox options={GROUP_OPTIONS} disabled placeholder="Seleccionar grupo…" />
-  ),
+  args: { value: "", disabled: true },
+  render: renderCombobox,
 };
 
 /** emptyMessage shown once the search filters out every option. */

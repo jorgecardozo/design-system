@@ -13,6 +13,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
       'next/navigation': path.resolve(import.meta.dirname, './src/mocks/next-navigation.ts'),
+      'next/link': path.resolve(import.meta.dirname, './src/mocks/next-link.tsx'),
     },
   },
   test: {

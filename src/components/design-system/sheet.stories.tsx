@@ -36,12 +36,12 @@ export const Playground: Story = {
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          {/* flex-col by default, row only from @lg: at the panel's
-              minimum width the title and the badges fighting over ONE
-              row left the title almost no space to wrap into -- see
-              the resizable story below to drag this panel down to
-              that width and watch it stack instead. */}
-          <div className="flex flex-col gap-2 pr-8 @lg:flex-row @lg:items-center @lg:justify-between">
+          {/* Always stacked, not row-above-@lg: a row forces the title
+              and the badges group to divide one row's width between
+              them, and anywhere short of the panel's widest sizes left
+              too little room for both -- see the real app's own fix
+              (points-of-sale-panel.tsx) for the full reasoning. */}
+          <div className="flex flex-col gap-2 pr-8">
             <SheetTitle>Puntos de Venta / Editar</SheetTitle>
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge variant="blue">Automotores del Sur S.A.</Badge>

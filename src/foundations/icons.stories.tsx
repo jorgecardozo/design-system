@@ -29,10 +29,10 @@ import {
   IdCard,
   Info,
   KeyRound,
-  type LucideIcon,
   ListFilter,
   Loader2,
   LogOut,
+  type LucideIcon,
   Menu,
   Moon,
   MoreHorizontal,
@@ -127,7 +127,13 @@ const LUCIDE_ICONS: Record<string, LucideIcon> = {
   X,
 };
 
-function IconTile({ name, children }: { name: string; children: React.ReactNode }) {
+function IconTile({
+  name,
+  children,
+}: {
+  name: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center gap-2 rounded-lg border p-3">
       <div className="flex size-9 items-center justify-center text-foreground">
@@ -173,10 +179,15 @@ export const CustomSvgs: Story = {
     <div className="grid grid-cols-4 gap-3 sm:grid-cols-6">
       {/* Trusted, build-time SVG source files, not user input. */}
       <IconTile name="user.svg">
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: trusted, build-time SVG source file, not user input */}
         <div className="size-5" dangerouslySetInnerHTML={{ __html: userSvg }} />
       </IconTile>
       <IconTile name="power.svg">
-        <div className="size-5" dangerouslySetInnerHTML={{ __html: powerSvg }} />
+        <div
+          className="size-5"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted, build-time SVG source file, not user input
+          dangerouslySetInnerHTML={{ __html: powerSvg }}
+        />
       </IconTile>
     </div>
   ),

@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Columns3, MoreHorizontal, Pencil, Trash2, UserRoundCog } from "lucide-react";
+import {
+  Columns3,
+  MoreHorizontal,
+  Pencil,
+  Trash2,
+  UserRoundCog,
+} from "lucide-react";
 import { useState } from "react";
 import { Button } from "./button";
 import {

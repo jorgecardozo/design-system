@@ -66,7 +66,9 @@ export const DetailIdentityCard: Story = {
   // bound component's props even when render fully replaces them).
   args: Playground.args,
   render: () => (
-    <header className={`${glassCardClassName} flex flex-wrap items-center gap-4 p-4`}>
+    <header
+      className={`${glassCardClassName} flex flex-wrap items-center gap-4 p-4`}
+    >
       <Avatar size="lg">AD</Avatar>
       <div className="min-w-0 flex-1">
         <Typography variant="caption">Punto de venta</Typography>

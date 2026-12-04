@@ -29,7 +29,16 @@ const meta = {
     },
     size: {
       control: "select",
-      options: ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+      options: [
+        "default",
+        "xs",
+        "sm",
+        "lg",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg",
+      ],
     },
   },
 } satisfies Meta<typeof Button>;
@@ -249,7 +258,12 @@ export const AllVariantsLoadingProgress: Story = {
           "link",
         ] as const
       ).map((variant) => (
-        <Button key={variant} variant={variant} loading loadingVariant="progress">
+        <Button
+          key={variant}
+          variant={variant}
+          loading
+          loadingVariant="progress"
+        >
           {variant}
         </Button>
       ))}

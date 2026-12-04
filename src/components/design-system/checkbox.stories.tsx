@@ -22,18 +22,28 @@ export const Disabled: Story = {
   args: { disabled: true },
 };
 
-/** pos-form.tsx's own MKP/Vivere/Kaizen row. */
+/** pos-form.tsx's own MKP/Vivere/Kaizen row -- htmlFor/id, not just
+ * wrapping: Checkbox renders a Radix <button role="checkbox">, not a
+ * real <input>, so only an explicit htmlFor/id pair actually associates
+ * the label with it (the same pairing pos-form.tsx's real isVivere/
+ * isKaizen fields use). */
 export const CharacteristicsRow: Story = {
   render: () => (
     <div className="flex flex-wrap gap-6">
-      <label className="flex cursor-pointer items-center gap-2">
-        <Checkbox defaultChecked /> MKP
+      <label htmlFor="mkp" className="flex cursor-pointer items-center gap-2">
+        <Checkbox id="mkp" defaultChecked /> MKP
       </label>
-      <label className="flex cursor-pointer items-center gap-2">
-        <Checkbox /> Vivere
+      <label
+        htmlFor="vivere"
+        className="flex cursor-pointer items-center gap-2"
+      >
+        <Checkbox id="vivere" /> Vivere
       </label>
-      <label className="flex cursor-pointer items-center gap-2">
-        <Checkbox /> Kaizen
+      <label
+        htmlFor="kaizen"
+        className="flex cursor-pointer items-center gap-2"
+      >
+        <Checkbox id="kaizen" /> Kaizen
       </label>
     </div>
   ),

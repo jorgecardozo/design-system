@@ -16,7 +16,13 @@ const meta = {
   argTypes: {
     value: {
       control: "select",
-      options: ["", "TERMINAL", "SUCURSAL", "CONCESIONARIO", "COMERCIALIZADORA"],
+      options: [
+        "",
+        "TERMINAL",
+        "SUCURSAL",
+        "CONCESIONARIO",
+        "COMERCIALIZADORA",
+      ],
     },
     disabled: { control: "boolean" },
   },

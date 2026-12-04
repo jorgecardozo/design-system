@@ -1,20 +1,29 @@
 /// <reference types="vitest/config" />
-import path from 'node:path'
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
-import { playwright } from '@vitest/browser-playwright';
+import path from "node:path";
+import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { playwright } from "@vitest/browser-playwright";
+import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': path.resolve(import.meta.dirname, './src'),
-      'next/navigation': path.resolve(import.meta.dirname, './src/mocks/next-navigation.ts'),
-      'next/link': path.resolve(import.meta.dirname, './src/mocks/next-link.tsx'),
-      'next/image': path.resolve(import.meta.dirname, './src/mocks/next-image.tsx'),
+      "@": path.resolve(import.meta.dirname, "./src"),
+      "next/navigation": path.resolve(
+        import.meta.dirname,
+        "./src/mocks/next-navigation.ts",
+      ),
+      "next/link": path.resolve(
+        import.meta.dirname,
+        "./src/mocks/next-link.tsx",
+      ),
+      "next/image": path.resolve(
+        import.meta.dirname,
+        "./src/mocks/next-image.tsx",
+      ),
     },
   },
   test: {
@@ -24,18 +33,20 @@ export default defineConfig({
         plugins: [
           // The plugin will run tests for the stories defined in your Storybook config
           // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
+          storybookTest({
+            configDir: path.join(import.meta.dirname, ".storybook"),
+          }),
         ],
         test: {
-          name: 'storybook',
+          name: "storybook",
           browser: {
             enabled: true,
             headless: true,
             provider: playwright({}),
-            instances: [{ browser: 'chromium' }],
+            instances: [{ browser: "chromium" }],
           },
         },
       },
     ],
   },
-})
+});

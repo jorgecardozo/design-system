@@ -69,9 +69,9 @@ export const Default: Story = {
         <AlertDialogHeader>
           <AlertDialogTitle>Confirmar Asignación de Oficial</AlertDialogTitle>
           <AlertDialogDescription>
-            ¿Está seguro que desea asignar a "Juan Pérez" como oficial del
-            punto de venta "Automotores del Sur S.A." (código 10001) a partir
-            del 01/12/2026?
+            ¿Está seguro que desea asignar a "Juan Pérez" como oficial del punto
+            de venta "Automotores del Sur S.A." (código 10001) a partir del
+            01/12/2026?
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -95,8 +95,8 @@ export const Pending: Story = {
         <AlertDialogHeader>
           <AlertDialogTitle>Confirmar Asignación de Oficial</AlertDialogTitle>
           <AlertDialogDescription>
-            ¿Está seguro que desea asignar a "Juan Pérez" como oficial del
-            punto de venta "Automotores del Sur S.A." (código 10001)?
+            ¿Está seguro que desea asignar a "Juan Pérez" como oficial del punto
+            de venta "Automotores del Sur S.A." (código 10001)?
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

@@ -11,15 +11,39 @@ interface PointOfSale {
 }
 
 const DATA: PointOfSale[] = [
-  { codigo: "10001", razonSocial: "Automotores del Sur S.A.", tipo: "Terminal", estado: "Activo" },
-  { codigo: "10002", razonSocial: "Comercial del Norte S.R.L.", tipo: "Sucursal", estado: "Activo" },
-  { codigo: "10003", razonSocial: "Rutas Argentinas S.A.", tipo: "Concesionario", estado: "Inactivo" },
-  { codigo: "10004", razonSocial: "Motores Pampa S.A.", tipo: "Terminal", estado: "Activo" },
+  {
+    codigo: "10001",
+    razonSocial: "Automotores del Sur S.A.",
+    tipo: "Terminal",
+    estado: "Activo",
+  },
+  {
+    codigo: "10002",
+    razonSocial: "Comercial del Norte S.R.L.",
+    tipo: "Sucursal",
+    estado: "Activo",
+  },
+  {
+    codigo: "10003",
+    razonSocial: "Rutas Argentinas S.A.",
+    tipo: "Concesionario",
+    estado: "Inactivo",
+  },
+  {
+    codigo: "10004",
+    razonSocial: "Motores Pampa S.A.",
+    tipo: "Terminal",
+    estado: "Activo",
+  },
 ];
 
 const columns: ColumnDef<PointOfSale>[] = [
   { accessorKey: "codigo", header: "Código", meta: { label: "Código" } },
-  { accessorKey: "razonSocial", header: "Razón Social", meta: { label: "Razón Social" } },
+  {
+    accessorKey: "razonSocial",
+    header: "Razón Social",
+    meta: { label: "Razón Social" },
+  },
   { accessorKey: "tipo", header: "Tipo", meta: { label: "Tipo" } },
   {
     accessorKey: "estado",

@@ -19,9 +19,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const ROWS = [
-  { codigo: "10001", razonSocial: "Automotores del Sur S.A.", tipo: "Terminal", estado: "Activo" },
-  { codigo: "10002", razonSocial: "Comercial del Norte S.R.L.", tipo: "Sucursal", estado: "Activo" },
-  { codigo: "10003", razonSocial: "Rutas Argentinas S.A.", tipo: "Concesionario", estado: "Inactivo" },
+  {
+    codigo: "10001",
+    razonSocial: "Automotores del Sur S.A.",
+    tipo: "Terminal",
+    estado: "Activo",
+  },
+  {
+    codigo: "10002",
+    razonSocial: "Comercial del Norte S.R.L.",
+    tipo: "Sucursal",
+    estado: "Activo",
+  },
+  {
+    codigo: "10003",
+    razonSocial: "Rutas Argentinas S.A.",
+    tipo: "Concesionario",
+    estado: "Inactivo",
+  },
 ];
 
 export const Playground: Story = {

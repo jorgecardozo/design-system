@@ -16,7 +16,8 @@ const RADII: RadiusToken[] = [
   {
     name: "rounded-sm (2px)",
     className: "rounded-sm",
-    usedBy: "Tiny icon-only affordances: Dialog/Sheet close button, a Combobox list item",
+    usedBy:
+      "Tiny icon-only affordances: Dialog/Sheet close button, a Combobox list item",
   },
   {
     name: "rounded-md (6px)",
@@ -26,7 +27,8 @@ const RADII: RadiusToken[] = [
   {
     name: "rounded-lg (8px)",
     className: "rounded-lg",
-    usedBy: "Button, Input, Select, Combobox, DatePicker trigger, Avatar (square) -- the one unified radius for every interactive control",
+    usedBy:
+      "Button, Input, Select, Combobox, DatePicker trigger, Avatar (square) -- the one unified radius for every interactive control",
   },
   {
     name: "rounded-xl (12px)",
@@ -43,7 +45,9 @@ const RADII: RadiusToken[] = [
 function Swatch({ name, className, usedBy }: RadiusToken) {
   return (
     <div className="flex items-start gap-4 border-b py-4 last:border-0">
-      <div className={`size-16 shrink-0 border-2 border-lupita-blue bg-lupita-blue/10 ${className}`} />
+      <div
+        className={`size-16 shrink-0 border-2 border-lupita-blue bg-lupita-blue/10 ${className}`}
+      />
       <div>
         <Typography variant="body1" className="font-mono font-medium">
           {name}

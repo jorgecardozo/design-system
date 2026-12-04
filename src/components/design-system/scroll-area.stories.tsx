@@ -25,6 +25,7 @@ export const Playground: Story = {
     <div className="flex h-64 w-80 flex-col rounded-lg border">
       <ScrollArea className="space-y-3 p-4">
         {Array.from({ length: 20 }, (_, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: static placeholder list, never reordered or mutated
           <Typography key={i} variant="body1">
             Línea de contenido {i + 1}
           </Typography>
@@ -46,6 +47,7 @@ export const InFormPanel: Story = {
             Datos
           </Typography>
           {Array.from({ length: 6 }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static placeholder list, never reordered or mutated
             <Typography key={i} variant="body1" className="mb-2">
               Campo {i + 1}
             </Typography>
@@ -56,6 +58,7 @@ export const InFormPanel: Story = {
             Características
           </Typography>
           {Array.from({ length: 4 }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static placeholder list, never reordered or mutated
             <Typography key={i} variant="body1" className="mb-2">
               Campo {i + 1}
             </Typography>

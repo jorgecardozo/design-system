@@ -18,7 +18,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "next/navigation": ["./src/mocks/next-navigation.ts"],
-      "next/link": ["./src/mocks/next-link.tsx"]
+      "next/link": ["./src/mocks/next-link.tsx"],
+      "next/image": ["./src/mocks/next-image.tsx"]
     },
 
     /* Linting -- relaxed from the Vite template defaults: these components

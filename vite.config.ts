@@ -14,6 +14,7 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
       'next/navigation': path.resolve(import.meta.dirname, './src/mocks/next-navigation.ts'),
       'next/link': path.resolve(import.meta.dirname, './src/mocks/next-link.tsx'),
+      'next/image': path.resolve(import.meta.dirname, './src/mocks/next-image.tsx'),
     },
   },
   test: {

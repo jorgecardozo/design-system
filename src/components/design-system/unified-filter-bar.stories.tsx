@@ -11,11 +11,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** points-of-sale's own filters: a text search + one select ("Estado")
- * behind the Filtros popover. Typing in the search box is genuinely
- * interactive (local state before its debounced URL commit); what it
- * commits to has nowhere real to land here, since the Storybook-only
- * next/navigation shim's URL is always empty -- see FilterChips' own
- * story for the fuller explanation. */
+ * behind the Filtros popover. Genuinely interactive end to end -- typing
+ * debounces into a real (mocked, in-memory) URL, and picking a value
+ * from Filtros actually commits too; see FilterChips' own story for the
+ * chip that change would produce sitting next to this. */
 export const Playground: Story = {
   args: {
     filters: [

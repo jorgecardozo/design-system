@@ -33,9 +33,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** points-of-sale-panel.tsx's own usage, straight above its DataTable:
- * FilterChips (always empty here, see its own story) + UnifiedFilterBar
- * + filterBarActions (DataTable's ColumnsToggle there; a plain
- * placeholder here since it needs a live table instance to toggle). */
+ * FilterChips + UnifiedFilterBar (genuinely wired together here --
+ * picking "Estado" from Filtros really does add a removable chip) +
+ * filterBarActions (DataTable's ColumnsToggle there; omitted here since
+ * it needs a live table instance to toggle). */
 export const Playground: Story = {
   args: { filters: POS_FILTERS },
 };

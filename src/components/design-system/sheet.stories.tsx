@@ -36,9 +36,14 @@ export const Playground: Story = {
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <div className="flex items-center justify-between gap-2 pr-8">
+          {/* flex-col by default, row only from @lg: at the panel's
+              minimum width the title and the badges fighting over ONE
+              row left the title almost no space to wrap into -- see
+              the resizable story below to drag this panel down to
+              that width and watch it stack instead. */}
+          <div className="flex flex-col gap-2 pr-8 @lg:flex-row @lg:items-center @lg:justify-between">
             <SheetTitle>Puntos de Venta / Editar</SheetTitle>
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Badge variant="blue">Automotores del Sur S.A.</Badge>
               <Badge variant="outline">Código 10001</Badge>
             </div>

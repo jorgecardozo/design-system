@@ -50,6 +50,7 @@
     "playwright": "latest",
     "react-docgen": "^8.0.2",
     "storybook": "^11.0.1",
+    "storybook-addon-pseudo-states": "^11.0.2",
     "typescript": "~5.9.3",
     "vite": "^8.4.0",
     "vitest": "latest"

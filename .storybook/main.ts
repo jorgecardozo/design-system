@@ -12,6 +12,10 @@ export default defineMain({
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
+    // Adds a toolbar control: pick :hover/:focus/:focus-visible/:active/
+    // :visited and it applies live to whichever story is open, no extra
+    // story or play() function needed per component.
+    "storybook-addon-pseudo-states",
   ],
   framework: "@storybook/react-vite",
   // Storybook 11 moved sidebar sorting here (storySorts, in main.ts) --

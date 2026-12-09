@@ -39,7 +39,7 @@
     "format": "biome format --write",
     "test": "vitest run",
     "co:login": "aws codeartifact login --tool npm --repository prendarios --domain sc-consumer --domain-owner 686255984712 --region us-east-1",
-    "release": "node scripts/check-publishable-commits.mjs && commit-and-tag-version",
+    "deploy": "pnpm install --frozen-lockfile && pnpm run build && pnpm publish --access restricted --no-git-checks",
     "prepare": "husky"
   },
   "peerDependencies": {
@@ -68,8 +68,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
     "@chromatic-com/storybook": "5.6.1",
-    "@commitlint/cli": "19.8.1",
-    "@commitlint/config-conventional": "19.8.1",
     "@storybook/addon-a11y": "11.0.1",
     "@storybook/addon-docs": "11.0.1",
     "@storybook/addon-vitest": "11.0.1",
@@ -82,9 +80,6 @@
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
-    "commit-and-tag-version": "12.7.3",
-    "commitizen": "4.3.2",
-    "cz-conventional-changelog": "3.3.0",
     "husky": "9.1.7",
     "lint-staged": "15.5.2",
     "next": "16.5.1",
@@ -100,11 +95,6 @@
     "typescript": "5.9.3",
     "vite": "8.4.1",
     "vitest": "5.1.2"
-  },
-  "config": {
-    "commitizen": {
-      "path": "./node_modules/cz-conventional-changelog"
-    }
   },
   "lint-staged": {
     "*.{ts,tsx}": "biome check --write --no-errors-on-unmatched"

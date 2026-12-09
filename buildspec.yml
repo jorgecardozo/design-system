@@ -1,0 +1,79 @@
+# Reference CodeBuild buildspec for @santander/design-system's publish
+# pipeline. This is NOT wired up to anything yet -- there is no
+# CodePipeline/CodeBuild project for this repo. It's a starting point
+# for whoever creates `design-system-publish` in CodeCommit, written to
+# the SAME shape as chevere-shared-libs/chevere-shared-components's own
+# pipelines (same CodeArtifact domain/repo, same AWS account), but
+# closing the gaps a real incident exposed in those: a tag pushed from a
+# side branch (never merged to main) that the pipeline happily
+# published anyway, and no lint/typecheck gate before `npm publish`.
+#
+# TODO once the CodeCommit repo + CodePipeline exist:
+#   - Trigger this off tag pushes (v*), not every push to main --
+#     CodePipeline's CodeCommit source action supports a branch filter,
+#     not a tag filter directly; use an EventBridge rule matching
+#     `refs/tags/v*` instead of the Source stage's own polling.
+#   - Fill in the IAM role / S3 bucket for the Storybook static upload
+#     once that bucket exists (see docs/publishing.md's own TODO).
+version: 0.2
+
+env:
+  variables:
+    CODEARTIFACT_DOMAIN: sc-consumer
+    CODEARTIFACT_DOMAIN_OWNER: "686255984712"
+    CODEARTIFACT_REPOSITORY: prendarios
+    AWS_REGION: us-east-1
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: "20"
+
+  pre_build:
+    commands:
+      # Fails loudly (not a warn-only skip, unlike the local pre-push
+      # check) if HEAD isn't exactly the tag this pipeline run is for --
+      # this is what actually stops "whatever's on main right now" from
+      # getting published just because someone clicked Approve.
+      - |
+        PKG_VERSION=$(node -p "require('./package.json').version")
+        GIT_TAG=$(git describe --tags --exact-match 2>/dev/null || echo "")
+        if [ "$GIT_TAG" != "v$PKG_VERSION" ]; then
+          echo "HEAD is not tagged v$PKG_VERSION (got: '${GIT_TAG:-<none>}'). Refusing to publish untagged content." >&2
+          exit 1
+        fi
+      - aws codeartifact login --tool npm --domain "$CODEARTIFACT_DOMAIN" --domain-owner "$CODEARTIFACT_DOMAIN_OWNER" --repository "$CODEARTIFACT_REPOSITORY" --region "$AWS_REGION"
+      # Hard, server-side version of the local pre-push warn-only check:
+      # this one actually blocks the build instead of just warning,
+      # because CI always has a fresh login and this is the last chance
+      # before `npm publish` would 409 anyway.
+      - |
+        PKG_NAME=$(node -p "require('./package.json').name")
+        if npm view "$PKG_NAME@$PKG_VERSION" version >/dev/null 2>&1; then
+          echo "$PKG_NAME@$PKG_VERSION is already published. Was this tag published before?" >&2
+          exit 1
+        fi
+
+  build:
+    commands:
+      - npm ci
+      - npm run lint
+      - npm run typecheck
+      - npm test
+      - npm run build
+      - npm run build-storybook
+      - |
+        if echo "$PKG_VERSION" | grep -q -- '-'; then
+          npm publish --tag next
+        else
+          npm publish
+        fi
+
+  post_build:
+    commands:
+      # TODO: fill in the real bucket once Storybook hosting is decided
+      # (see README.md's "Publishing" section, §3.3 of the publish
+      # analysis -- S3+CloudFront private, or alongside the package as
+      # a per-version artifact). Left commented out rather than wrong.
+      # - aws s3 sync storybook-static "s3://<storybook-bucket>/$PKG_VERSION/" --delete
+      - echo "Published $PKG_NAME@$PKG_VERSION"

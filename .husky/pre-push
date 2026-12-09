@@ -1,0 +1,3 @@
+node scripts/check-release-pending.mjs
+node scripts/check-version-available.mjs
+npx vitest run

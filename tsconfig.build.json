@@ -1,0 +1,41 @@
+{
+  // Used ONLY by tsup (see tsup.config.ts) to build the published
+  // package -- deliberately a sibling of tsconfig.app.json, not an
+  // extends of it, because the one thing it must NOT inherit is
+  // tsconfig.app.json's own "paths" entry that redirects next/navigation,
+  // next/link and next/image to this repo's Storybook-only mocks
+  // (src/mocks/*). Those mocks exist so stories can render without a
+  // real Next.js app around them; if the LIBRARY build resolved through
+  // them too, the published package would ship that fake in-memory
+  // mock as if it were real Next.js routing -- broken for every real
+  // consumer. Here, next/navigation/next/link/next/image stay
+  // unresolved on purpose (see tsup.config.ts's own "external" list),
+  // so the published .d.ts and bundle both point at the REAL `next`
+  // package a consumer has installed.
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": false,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    // Sidebar imports two .svg files as modules (bySantander.svg,
+    // crudita.svg) -- vite/client's ambient *.svg -> string module
+    // declaration is what makes that resolve for the dts build's own
+    // TS program. Type-only; doesn't pull Vite into the published
+    // bundle (esbuild already emitted those two SVGs as plain copied
+    // asset files in the ESM/CJS build above, unrelated to this).
+    "types": ["vite/client"],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src/index.ts"]
+}
